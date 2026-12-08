@@ -3,7 +3,7 @@
  * Works via file:// (no ES modules).
  * options: array of { text, correct?: true }
  */
-function mountQuiz(root, { questions, onComplete }) {
+function mountQuiz(root, { questions, onComplete, doneText }) {
   let index = 0;
   let score = 0;
 
@@ -69,7 +69,7 @@ function mountQuiz(root, { questions, onComplete }) {
       choices.innerHTML = "";
       feedback.textContent =
         score === questions.length
-          ? "Super. De helen blijven naast de breuk!"
+          ? doneText || "Super gedaan!"
           : "Morgen nog een keer — dan plakt het beter.";
       feedback.className = "feedback good";
       nextBtn.hidden = true;

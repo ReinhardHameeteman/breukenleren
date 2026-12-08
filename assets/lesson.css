@@ -21,6 +21,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -349,6 +353,132 @@ h2 {
   font-size: 1.35rem;
   font-weight: 800;
   margin: 0.75rem 0;
+}
+
+.next-lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 2rem 0 0;
+  padding: 1.15rem 1.35rem;
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.next-lesson:hover {
+  transform: translateY(-2px);
+}
+
+.next-lesson small {
+  display: block;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.next-lesson strong {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.25rem;
+}
+
+.next-lesson .arrow {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.btn,
+.btn-ghost {
+  appearance: none;
+  font: inherit;
+  font-weight: 800;
+  border-radius: 12px;
+  padding: 0.7rem 1.1rem;
+  cursor: pointer;
+}
+
+.btn {
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-ghost {
+  border: 2px dashed var(--line);
+  background: transparent;
+  color: var(--muted);
+  display: block;
+  margin: 0.5rem auto;
+}
+
+.ex-prompt {
+  font-weight: 800;
+  font-size: 1.2rem;
+  margin: 0.75rem 0 0;
+}
+
+.ex-actions {
+  margin: 1rem 0 0;
+}
+
+.mixed-input {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1.25rem 0 0.5rem;
+}
+
+.mixed-input input {
+  width: 3.4rem;
+  height: 3.4rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.mixed-input input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.mixed-input input.whole-box {
+  width: 3.8rem;
+  height: 4.2rem;
+  color: var(--warm);
+}
+
+.mixed-input input.ok {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.mixed-input input.no {
+  border-color: var(--wrong);
+  background: var(--wrong-soft);
+}
+
+.frac-input {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.frac-input .bar {
+  width: 100%;
+  height: 4px;
+  background: var(--ink);
+  border-radius: 999px;
 }
 
 kbd {

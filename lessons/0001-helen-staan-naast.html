@@ -134,8 +134,13 @@
       Iets onduidelijk? Stel je vraag in de chat — ik ben je rekenleraar voor deze lessen.
     </div>
 
+    <a class="next-lesson" href="0002-helen-eruit-halen.html">
+      <span><small>Volgende les</small><strong>Les 2 — Haal de helen eruit</strong></span>
+      <span class="arrow">→</span>
+    </a>
+
     <nav class="nav">
-      <a href="../reference/begrippen.html">Begrippen →</a>
+      <a href="../reference/begrippen.html">Begrippen</a>
     </nav>
   </main>
 
@@ -143,6 +148,7 @@
   <script>
     // Antwoorden ongeveer even lang; juiste optie wisselt van plek.
     mountQuiz(document.getElementById("oefening"), {
+      doneText: "Super. De helen blijven naast de breuk!",
       questions: [
         {
           prompt: "Wat betekent <span class=\"mono\">2 3/4</span>?",
@@ -162,7 +168,7 @@
             { text: "2 4 / 3" },
           ],
           good: "Top — de 2 blijft naast de breuk.",
-          bad: "De helen horen links, naast de teller en noemer.",
+          bad: "De helen horen links, naast de breuk.",
         },
         {
           prompt: "Is <kbd>/</kbd> iets anders dan een gewone breukstreep?",
