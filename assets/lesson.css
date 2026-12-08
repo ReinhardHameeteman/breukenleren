@@ -1,0 +1,361 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Nunito:wght@400;600;700;800&display=swap");
+
+:root {
+  --ink: #1a2b3c;
+  --muted: #5a6b7c;
+  --paper: #f3f7fb;
+  --card: #ffffff;
+  --accent: #0d8f7b;
+  --accent-soft: #d8f3ee;
+  --warm: #e87a3a;
+  --warm-soft: #ffe8d6;
+  --wrong: #c44536;
+  --wrong-soft: #fde8e6;
+  --line: #d0dbe6;
+  --shadow: 0 10px 30px rgba(26, 43, 60, 0.08);
+  --radius: 18px;
+  --max: 42rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, #dff5ff 0%, transparent 55%),
+    radial-gradient(ellipse 70% 40% at 100% 0%, #ffe9d8 0%, transparent 50%),
+    var(--paper);
+  line-height: 1.55;
+}
+
+a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.wrap {
+  width: min(100% - 2rem, var(--max));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.pill {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+}
+
+h1,
+h2,
+.brand {
+  font-family: "Fraunces", Georgia, serif;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.brand {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.6rem, 4.5vw, 2.1rem);
+}
+
+h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.35rem;
+}
+
+.lead {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem 1.35rem;
+  margin: 1.25rem 0;
+}
+
+.panel.tip {
+  background: var(--accent-soft);
+  border-color: #b7e6dc;
+}
+
+.panel.warn {
+  background: var(--warm-soft);
+  border-color: #f5d0b0;
+}
+
+.big-fraction {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 1rem 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2.4rem, 8vw, 3.4rem);
+  font-weight: 700;
+}
+
+.whole {
+  color: var(--warm);
+}
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.frac .num,
+.frac .den {
+  padding: 0.1rem 0.35rem;
+}
+
+.frac .bar {
+  width: 100%;
+  height: 4px;
+  background: var(--ink);
+  border-radius: 999px;
+}
+
+.slash {
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.compare {
+  display: grid;
+  gap: 0.85rem;
+}
+
+@media (min-width: 640px) {
+  .compare {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.compare .ok,
+.compare .no {
+  border-radius: 14px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.compare .ok {
+  background: var(--accent-soft);
+}
+
+.compare .no {
+  background: var(--wrong-soft);
+}
+
+.compare .label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.5rem;
+}
+
+.compare .ok .label {
+  color: var(--accent);
+}
+
+.compare .no .label {
+  color: var(--wrong);
+}
+
+.pizzas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+  margin: 1rem 0 0.35rem;
+}
+
+.pizza {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background:
+    conic-gradient(
+      from -90deg,
+      var(--warm) 0 270deg,
+      #fff 270deg 360deg
+    );
+  position: relative;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+
+.pizza.full {
+  background: var(--warm);
+}
+
+.pizza::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    linear-gradient(90deg, transparent 49%, rgba(26, 43, 60, 0.25) 49% 51%, transparent 51%),
+    linear-gradient(0deg, transparent 49%, rgba(26, 43, 60, 0.25) 49% 51%, transparent 51%);
+}
+
+.caption {
+  text-align: center;
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0.25rem 0 0;
+}
+
+.quiz {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.quiz button {
+  appearance: none;
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.quiz button:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.quiz button:disabled {
+  cursor: default;
+}
+
+.quiz button.correct {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quiz button.incorrect {
+  border-color: var(--wrong);
+  background: var(--wrong-soft);
+}
+
+.feedback {
+  min-height: 1.5rem;
+  margin: 0.75rem 0 0;
+  font-weight: 700;
+}
+
+.feedback.good {
+  color: var(--accent);
+}
+
+.feedback.bad {
+  color: var(--wrong);
+}
+
+.progress {
+  display: flex;
+  gap: 0.4rem;
+  margin: 1rem 0 0.25rem;
+}
+
+.progress span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.progress span.done {
+  background: var(--accent);
+}
+
+.progress span.now {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.source,
+.nav,
+.ask {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.nav a {
+  margin-right: 1rem;
+}
+
+.ask {
+  background: var(--card);
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.eq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin: 0.75rem 0;
+}
+
+kbd {
+  font-family: inherit;
+  font-weight: 800;
+  background: #eef3f8;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.1rem 0.45rem;
+}

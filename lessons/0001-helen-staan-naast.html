@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Les 1 — Helen staan naast de breuk</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="meta">
+      <span class="pill">Les 1</span>
+      <span class="pill">± 10 minuten</span>
+      <span class="pill">Groep 6</span>
+    </div>
+
+    <p class="brand">Breuken</p>
+    <h1>Helen staan naast de breuk</h1>
+    <p class="lead">
+      Vandaag leer je één ding: bij een gemengd getal blijft het hele getal
+      <strong>naast</strong> de breuk staan — nooit onder de streep.
+    </p>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Wat is een gemengd getal?</h2>
+      <p>
+        Soms heb je hele dingen én nog een stukje. Dat schrijf je als
+        <strong>gemengd getal</strong>: eerst de helen, dan de breuk.
+      </p>
+
+      <div class="pizzas" aria-hidden="true">
+        <div class="pizza full"></div>
+        <div class="pizza full"></div>
+        <div class="pizza"></div>
+      </div>
+      <p class="caption">2 hele pizza’s + 3 van de 4 stukjes</p>
+
+      <div class="big-fraction" aria-label="twee en drie vierde">
+        <span class="whole">2</span>
+        <span class="frac">
+          <span class="num">3</span>
+          <span class="bar"></span>
+          <span class="den">4</span>
+        </span>
+      </div>
+
+      <p style="text-align:center;margin:0">
+        We lezen: <strong>twee en driekwart</strong>.<br />
+        Dat betekent: <span class="mono">2 + 3/4</span> — niet “keer”.
+      </p>
+    </section>
+
+    <section class="panel tip">
+      <h2 style="margin-top:0">Twee schrijfwijzen, dezelfde breuk</h2>
+      <p>
+        Op school zie je vaak een streepje. Op de computer zie je soms een
+        schuine streep <kbd>/</kbd>. Dat is hetzelfde.
+      </p>
+      <div class="eq">
+        <span class="frac" style="font-size:1.6rem">
+          <span class="num">3</span>
+          <span class="bar"></span>
+          <span class="den">4</span>
+        </span>
+        <span>=</span>
+        <span class="mono">3/4</span>
+      </div>
+      <p style="margin-bottom:0">
+        Tip: denk bij <kbd>/</kbd> aan “deelstreep” — net als de horizontale breukstreep.
+      </p>
+    </section>
+
+    <section class="panel warn">
+      <h2 style="margin-top:0">De klassieke valkuil</h2>
+      <p>
+        Als je het hele getal per ongeluk onder de streep zet, wordt het een
+        <em>ander</em> getal. Kijk goed:
+      </p>
+      <div class="compare">
+        <div class="ok">
+          <div class="label">Goed</div>
+          <div class="big-fraction" style="font-size:2.2rem">
+            <span class="whole">2</span>
+            <span class="frac">
+              <span class="num">3</span>
+              <span class="bar"></span>
+              <span class="den">4</span>
+            </span>
+          </div>
+          <p style="margin:0;font-weight:700">Helen naast de breuk</p>
+        </div>
+        <div class="no">
+          <div class="label">Fout</div>
+          <div class="big-fraction" style="font-size:2.2rem">
+            <span class="frac">
+              <span class="num">3</span>
+              <span class="bar"></span>
+              <span class="den">2 4</span>
+            </span>
+          </div>
+          <p style="margin:0;font-weight:700">Helen onder de streep</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="oefening">
+      <h2 style="margin-top:0">Korte quiz</h2>
+      <p>Kies het goede antwoord. Je krijgt meteen te zien of het klopt.</p>
+
+      <div class="progress" data-progress></div>
+      <p data-prompt style="font-weight:800;font-size:1.15rem;margin:0.75rem 0 0"></p>
+      <div class="quiz" data-choices></div>
+      <p class="feedback" data-feedback></p>
+      <p style="margin:1rem 0 0">
+        <button type="button" data-next hidden style="
+          appearance:none;border:0;background:var(--accent);color:#fff;
+          font:inherit;font-weight:800;border-radius:12px;padding:0.7rem 1.1rem;cursor:pointer;
+        ">Volgende</button>
+      </p>
+    </section>
+
+    <p class="source">
+      Bron om later nog eens te bekijken:
+      <a href="https://wijzeroverdebasisschool.nl/uitleg/breuken-groep-6" target="_blank" rel="noopener">
+        Wijzer over de basisschool — Breuken groep 6
+      </a>
+      (teller, noemer, breukstreep).
+      Begrippen: <a href="../reference/begrippen.html">woordenlijst</a>.
+      Leerlijn: <a href="https://www.slo.nl/thema/meer/tule/rekenen-wiskunde/kerndoel-26/" target="_blank" rel="noopener">SLO kerndoel 26</a>.
+    </p>
+
+    <div class="ask">
+      <strong>Vraag het gerust.</strong>
+      Iets onduidelijk? Stel je vraag in de chat — ik ben je rekenleraar voor deze lessen.
+    </div>
+
+    <nav class="nav">
+      <a href="../reference/begrippen.html">Begrippen →</a>
+    </nav>
+  </main>
+
+  <script src="../assets/quiz.js"></script>
+  <script>
+    // Antwoorden ongeveer even lang; juiste optie wisselt van plek.
+    mountQuiz(document.getElementById("oefening"), {
+      questions: [
+        {
+          prompt: "Wat betekent <span class=\"mono\">2 3/4</span>?",
+          options: [
+            { text: "2 plus 3/4", correct: true },
+            { text: "2 keer 3/4" },
+            { text: "2 min  3/4" },
+          ],
+          good: "Ja! Het hele getal telt erbij — plus.",
+          bad: "Bij een gemengd getal tel je de breuk bij de helen op.",
+        },
+        {
+          prompt: "Welke schrijfwijze is goed voor “twee en driekwart”?",
+          options: [
+            { text: "3 / 2 4" },
+            { text: "2 3 / 4", correct: true },
+            { text: "2 4 / 3" },
+          ],
+          good: "Top — de 2 blijft naast de breuk.",
+          bad: "De helen horen links, naast de teller en noemer.",
+        },
+        {
+          prompt: "Is <kbd>/</kbd> iets anders dan een gewone breukstreep?",
+          options: [
+            { text: "Ja, heel iets anders" },
+            { text: "Nee, het is hetzelfde", correct: true },
+            { text: "Ja, alleen voor delen" },
+          ],
+          good: "Precies — / en de streep betekenen hetzelfde.",
+          bad: "Op de computer is / gewoon de breukstreep.",
+        },
+        {
+          prompt: "Bij <span class=\"mono\">1 2/5</span>: waar hoort de 1?",
+          options: [
+            { text: "Onder de streep  " },
+            { text: "Boven de streep  " },
+            { text: "Naast de  breuk  ", correct: true },
+          ],
+          good: "Helen blijven ernaast. Nooit onder de streep.",
+          bad: "De 1 is een heel getal — die zet je naast de breuk.",
+        },
+      ],
+    });
+  </script>
+</body>
+</html>
