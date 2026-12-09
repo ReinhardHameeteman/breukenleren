@@ -3,36 +3,146 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Les 3 — Terug naar stukjes (komt eraan)</title>
+  <title>Les 3 — Terug naar stukjes</title>
   <link rel="stylesheet" href="../assets/lesson.css" />
 </head>
 <body>
   <main class="wrap">
     <div class="meta">
       <span class="pill">Les 3</span>
-      <span class="pill">Komt eraan</span>
+      <span class="pill">± 12 minuten</span>
+      <span class="pill">Groep 6</span>
     </div>
 
     <p class="brand">Breuken</p>
     <h1>Terug naar stukjes</h1>
     <p class="lead">
-      In les 2 haalde je de helen <em>uit</em> een breuk.
-      In deze les ga je andersom: van <span class="mono">2 3/4</span>
-      terug naar alleen stukjes.
+      In <a href="0002-helen-eruit-halen.html">les 2</a> haalde je de helen
+      <em>uit</em> een breuk. Vandaag ga je andersom: je snijdt de hele
+      pizza's weer in stukjes.
     </p>
 
+    <section class="panel">
+      <h2 style="margin-top:0">Eerst even opwarmen</h2>
+      <p>Weet je nog hoe het ging? Haal de helen eruit. Lukt het niet meteen, kijk dan naar het plaatje.</p>
+      <div id="opwarmen"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Andersom</h2>
+      <p>
+        Je hebt <strong>2 hele pizza's</strong> en nog <strong>3 stukjes</strong>.
+        Alle pizza's zijn in <strong>4</strong> stukjes gesneden.
+        Hoeveel stukjes zijn dat samen?
+      </p>
+      <div id="voorbeeld"></div>
+      <ul style="margin:0.5rem 0 0;padding-left:1.25rem">
+        <li>1 hele pizza = 4 stukjes</li>
+        <li>2 hele pizza's = 2 × 4 = <strong>8 stukjes</strong></li>
+        <li>Plus de 3 losse stukjes: 8 + 3 = <strong>11 stukjes</strong></li>
+      </ul>
+      <div class="eq">
+        <span class="big-fraction" style="font-size:2.2rem;margin:0">
+          <span class="whole">2</span>
+          <span class="frac">
+            <span class="num">3</span>
+            <span class="bar"></span>
+            <span class="den">4</span>
+          </span>
+        </span>
+        <span>=</span>
+        <span class="big-fraction" style="font-size:2.2rem;margin:0">
+          <span class="frac">
+            <span class="num">11</span>
+            <span class="bar"></span>
+            <span class="den">4</span>
+          </span>
+        </span>
+      </div>
+    </section>
+
     <section class="panel tip">
-      <p style="margin:0">
-        Deze les wordt nog gemaakt. Kom snel terug!
-        Ondertussen kun je <a href="0002-helen-eruit-halen.html">les 2</a>
-        nog een keer doen — lukt het nu allemaal in één keer?
+      <h2 style="margin-top:0">Het trucje in 3 stappen</h2>
+      <ol style="margin:0;padding-left:1.25rem">
+        <li><strong>Helen keer noemer</strong> (het getal onder de streep): zoveel stukjes zitten er in de hele pizza's.</li>
+        <li><strong>Plus de teller</strong> (het getal boven de streep): de losse stukjes erbij.</li>
+        <li><strong>De noemer blijft hetzelfde.</strong> Het zijn nog steeds dezelfde stukjes.</li>
+      </ol>
+      <p style="margin-bottom:0">
+        Voorbeeld: <span class="mono">3 1/5</span> → 3 × 5 = 15, plus 1 = 16 →
+        <span class="mono">16/5</span>.
       </p>
     </section>
+
+    <section class="panel warn">
+      <h2 style="margin-top:0">Let op</h2>
+      <p style="margin:0">
+        Bij <span class="mono">2 3/4</span> is het <strong>niet</strong> 2 + 3 = 5.
+        Eerst maak je van de 2 helen stukjes (2 × 4 = 8), en dán tel je de 3 erbij.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Nu jij</h2>
+      <p>
+        Eerst met plaatjes. Bij de laatste opgaven probeer je het eerst zonder —
+        lukt het niet, klik dan op <em>Laat plaatje zien</em>.
+      </p>
+      <div id="oefening"></div>
+    </section>
+
+    <p class="source">
+      Lees of bekijk het later nog eens:
+      <a href="https://rekenrik.nl/rekenen/breuken/gemengde-getallen" target="_blank" rel="noopener">
+        RekenRik — Gemengde getallen
+      </a>
+      (kopje “Gemengd getal naar onechte breuk”).
+      Spiekbriefje: <a href="../reference/begrippen.html">woordenlijst</a>.
+    </p>
+
+    <div class="ask">
+      <strong>Vraag het gerust.</strong>
+      Snap je iets niet? Stel je vraag in de chat — ik leg het je nog een keer anders uit.
+    </div>
+
+    <a class="next-lesson" href="0004-getallenlijn.html">
+      <span><small>Volgende les</small><strong>Les 4 — Breuken op de getallenlijn</strong></span>
+      <span class="arrow">→</span>
+    </a>
 
     <nav class="nav">
       <a href="0002-helen-eruit-halen.html">← Les 2</a>
       <a href="../reference/begrippen.html">Begrippen</a>
     </nav>
   </main>
+
+  <script src="../assets/pizza.js"></script>
+  <script src="../assets/mixed-input.js"></script>
+  <script src="../assets/fraction-input.js"></script>
+  <script>
+    drawPizzas(document.getElementById("voorbeeld"), 11, 4);
+
+    mountMixedExercise(document.getElementById("opwarmen"), {
+      items: [
+        { num: 10, den: 3, picture: "hint" },
+        { num: 12, den: 5, picture: "hint" },
+        { num: 19, den: 5, picture: "hint" },
+      ],
+      doneText: "Les 2 zit er nog goed in!",
+    });
+
+    mountFractionExercise(document.getElementById("oefening"), {
+      items: [
+        { whole: 1, num: 1, den: 3, picture: true },
+        { whole: 2, num: 1, den: 3, picture: true },
+        { whole: 3, num: 1, den: 2, picture: true },
+        { whole: 2, num: 3, den: 4, picture: true },
+        { whole: 3, num: 2, den: 3, picture: "hint" },
+        { whole: 2, num: 2, den: 5, picture: "hint" },
+        { whole: 3, num: 4, den: 5, picture: "hint" },
+      ],
+      doneText: "Je kunt nu beide kanten op: helen eruit én terug naar stukjes!",
+    });
+  </script>
 </body>
 </html>

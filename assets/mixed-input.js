@@ -2,8 +2,10 @@
  * Exercise: learner types a mixed number in three boxes laid out as
  * [whole] [numerator / denominator]. Plain script (works via file://).
  *
- * items: [{ num, den, picture?: true|false|"hint", prompt? }]
+ * items: [{ num, den, picture?: true|false|"hint", prompt?, figure? }]
  *   The answer is the mixed number for num/den.
+ *   figure(el): optional custom drawing instead of pizzas (always shown).
+ *   hint: optional text when whole/numerator are wrong.
  * Requires drawPizzas (pizza.js) when pictures are used.
  */
 function mountMixedExercise(root, { items, doneText }) {
@@ -57,8 +59,9 @@ function mountMixedExercise(root, { items, doneText }) {
       it.prompt ||
       `Schrijf <span class="mono">${it.num}/${it.den}</span> als gemengd getal.`;
     picture.innerHTML = "";
-    hintBtn.hidden = it.picture !== "hint";
-    if (it.picture === true) drawPizzas(picture, it.num, it.den);
+    hintBtn.hidden = it.picture !== "hint" || !!it.figure;
+    if (it.figure) it.figure(picture);
+    else if (it.picture === true) drawPizzas(picture, it.num, it.den);
     [whole, num, den].forEach((el) => {
       el.value = "";
       el.disabled = false;
@@ -94,7 +97,7 @@ function mountMixedExercise(root, { items, doneText }) {
     } else if (n >= d) {
       msg = `Er zit nog een hele in de breuk: ${d}/${d} is 1 hele pizza.`;
     } else if (w !== W || n !== N) {
-      msg = `Tel eerst de hele pizza's (${D} stukjes = 1 hele). Hoeveel stukjes blijven over?`;
+      msg = it.hint || `Tel eerst de hele pizza's (${D} stukjes = 1 hele). Hoeveel stukjes blijven over?`;
     }
 
     whole.classList.toggle("ok", w === W);
@@ -115,7 +118,7 @@ function mountMixedExercise(root, { items, doneText }) {
     feedback.textContent = `Goed! ${it.num}/${it.den} = ${W} ${N}/${D}`;
     feedback.className = "feedback good";
     [whole, num, den].forEach((el) => (el.disabled = true));
-    if (it.picture !== true) drawPizzas(picture, it.num, it.den);
+    if (!it.figure && it.picture !== true) drawPizzas(picture, it.num, it.den);
     hintBtn.hidden = true;
     checkBtn.hidden = true;
     nextBtn.hidden = false;

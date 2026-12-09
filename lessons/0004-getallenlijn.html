@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Les 4 — Breuken op de getallenlijn</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="meta">
+      <span class="pill">Les 4</span>
+      <span class="pill">± 12 minuten</span>
+      <span class="pill">Groep 6</span>
+    </div>
+
+    <p class="brand">Breuken</p>
+    <h1>Breuken op de getallenlijn</h1>
+    <p class="lead">
+      Waar ligt <span class="mono">2 3/4</span> eigenlijk? Vandaag zet je
+      breuken en gemengde getallen op de getallenlijn — net als in de klas.
+    </p>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Eerst even opwarmen</h2>
+      <p>Weet je het nog van <a href="0003-terug-naar-stukjes.html">les 3</a>? Maak er alleen stukjes van.</p>
+      <div id="opwarmen"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Stapjes tussen de hele getallen</h2>
+      <p>
+        Tussen de 0 en de 1 is precies <strong>1 hele</strong>.
+        De <strong>noemer</strong> (onder de streep) zegt in hoeveel gelijke stapjes je dat stuk verdeelt.
+        Bij <strong>vierden</strong> zijn dat 4 stapjes:
+      </p>
+      <div id="uitleg1"></div>
+      <p>
+        De pijl staat bij <span class="mono">3/4</span>: vanaf de 0 tel je
+        <strong>3 stapjes</strong> — dat is de <strong>teller</strong> (boven de streep).
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">En een gemengd getal?</h2>
+      <p>
+        Bij <span class="mono">2 3/4</span> spring je eerst naar de <strong>2</strong>
+        (de helen). Daarna tel je nog <strong>3 stapjes</strong> verder.
+      </p>
+      <div id="uitleg2"></div>
+      <p style="margin:0">
+        Zo zie je meteen: <span class="mono">2 3/4</span> ligt tussen de 2 en de 3,
+        dicht bij de 3.
+      </p>
+    </section>
+
+    <section class="panel tip">
+      <h2 style="margin-top:0">Het trucje in 2 stappen</h2>
+      <ol style="margin:0;padding-left:1.25rem">
+        <li><strong>Spring naar de helen.</strong> Bij <span class="mono">1 2/3</span> is dat de 1.</li>
+        <li><strong>Tel de stapjes.</strong> De teller zegt hoeveel stapjes je nog verder gaat.</li>
+      </ol>
+      <p style="margin-bottom:0">
+        Staat er een breuk als <span class="mono">7/4</span>? Haal dan eerst de helen eruit
+        (<a href="0002-helen-eruit-halen.html">les 2</a>): <span class="mono">7/4 = 1 3/4</span>.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Nu jij: klik op de goede plek</h2>
+      <p>Klik op het streepje waar het getal hoort.</p>
+      <div id="plaatsen"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">En andersom: welk getal is het?</h2>
+      <p>Kijk waar de pijl staat en vul het gemengde getal in.</p>
+      <div id="aflezen"></div>
+    </section>
+
+    <p class="source">
+      Lees of bekijk het later nog eens:
+      <a href="https://wijzeroverdebasisschool.nl/uitleg/breuken-groep-6" target="_blank" rel="noopener">
+        Wijzer over de basisschool — Breuken groep 6
+      </a>
+      (kopje “Breuken getallenlijn groep 6”).
+      Dit staat ook in de <a href="https://www.slo.nl/thema/meer/tule/rekenen-wiskunde/kerndoel-26/" target="_blank" rel="noopener">leerlijn voor groep 5/6</a>.
+      Spiekbriefje: <a href="../reference/begrippen.html">woordenlijst</a>.
+    </p>
+
+    <div class="ask">
+      <strong>Vraag het gerust.</strong>
+      Snap je iets niet? Stel je vraag in de chat — ik leg het je nog een keer anders uit.
+    </div>
+
+    <a class="next-lesson" href="0005-breuken-vergelijken.html">
+      <span><small>Volgende les</small><strong>Les 5 — Welke breuk is groter?</strong></span>
+      <span class="arrow">→</span>
+    </a>
+
+    <nav class="nav">
+      <a href="0003-terug-naar-stukjes.html">← Les 3</a>
+      <a href="../reference/begrippen.html">Begrippen</a>
+    </nav>
+  </main>
+
+  <script src="../assets/pizza.js"></script>
+  <script src="../assets/mixed-input.js"></script>
+  <script src="../assets/fraction-input.js"></script>
+  <script src="../assets/numberline.js"></script>
+  <script>
+    mountFractionExercise(document.getElementById("opwarmen"), {
+      items: [
+        { whole: 1, num: 3, den: 5, picture: "hint" },
+        { whole: 3, num: 1, den: 4, picture: "hint" },
+      ],
+      doneText: "Les 3 zit er nog goed in!",
+    });
+
+    drawNumberLine(document.getElementById("uitleg1"), { max: 1, den: 4, marker: 3 / 4 });
+    drawNumberLine(document.getElementById("uitleg2"), { max: 3, den: 4, marker: 2 + 3 / 4 });
+
+    mountNumberLineExercise(document.getElementById("plaatsen"), {
+      items: [
+        { whole: 0, num: 3, den: 4, max: 2 },
+        { whole: 2, num: 1, den: 4, max: 3 },
+        { whole: 1, num: 2, den: 3, max: 3 },
+        { whole: 1, num: 3, den: 4, max: 3, improper: true },
+        { whole: 2, num: 3, den: 5, max: 3 },
+        { whole: 2, num: 1, den: 5, max: 3, improper: true },
+      ],
+      doneText: "Je kunt breuken op de getallenlijn zetten!",
+    });
+
+    const lineHint = "Kijk tussen welke hele getallen de pijl staat. Tel dan de stapjes vanaf het kleinste.";
+    const lineFigure = (max, den, value) => (el) => drawNumberLine(el, { max, den, marker: value });
+
+    mountMixedExercise(document.getElementById("aflezen"), {
+      items: [
+        { num: 7, den: 4, figure: lineFigure(3, 4, 7 / 4), hint: lineHint, prompt: "Welk getal staat bij de pijl?" },
+        { num: 7, den: 3, figure: lineFigure(3, 3, 7 / 3), hint: lineHint, prompt: "Welk getal staat bij de pijl?" },
+        { num: 7, den: 5, figure: lineFigure(3, 5, 7 / 5), hint: lineHint, prompt: "Welk getal staat bij de pijl?" },
+      ],
+      doneText: "Super — je kunt nu ook aflezen!",
+    });
+  </script>
+</body>
+</html>

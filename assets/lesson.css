@@ -390,6 +390,43 @@ h2 {
   font-weight: 800;
 }
 
+.numberline {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.5rem 0;
+  overflow: visible;
+}
+
+.nl-label {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  fill: #1a2b3c;
+}
+
+.nl-answer {
+  font-family: "Nunito", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  fill: #0d8f7b;
+}
+
+.nl-hit {
+  cursor: pointer;
+}
+
+.nl-hit:hover {
+  fill: rgba(13, 143, 123, 0.12);
+}
+
+.nl-tip {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-weight: 700;
+  min-height: 1.4em;
+}
+
 .btn,
 .btn-ghost {
   appearance: none;
@@ -465,6 +502,12 @@ h2 {
 .mixed-input input.no {
   border-color: var(--wrong);
   background: var(--wrong-soft);
+}
+
+.mixed-input .eq-sign {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: var(--muted);
 }
 
 .frac-input {
