@@ -3,35 +3,140 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Les 5 — Welke breuk is groter? (komt eraan)</title>
+  <title>Les 5 — Welke breuk is groter?</title>
   <link rel="stylesheet" href="../assets/lesson.css" />
 </head>
 <body>
   <main class="wrap">
     <div class="meta">
       <span class="pill">Les 5</span>
-      <span class="pill">Komt eraan</span>
+      <span class="pill">± 12 minuten</span>
+      <span class="pill">Groep 6</span>
     </div>
 
     <p class="brand">Breuken</p>
     <h1>Welke breuk is groter?</h1>
     <p class="lead">
-      Is <span class="mono">2/3</span> meer dan <span class="mono">3/4</span>?
-      In deze les leer je breuken vergelijken — met stroken en de getallenlijn.
+      Vandaag vergelijk je breuken. Eerst met stroken — daarna zonder.
+      Let op: bij gelijke tellers werkt het anders dan bij hele getallen!
     </p>
 
-    <section class="panel tip">
-      <p style="margin:0">
-        Deze les wordt nog gemaakt. Kom snel terug!
-        Ondertussen kun je <a href="0004-getallenlijn.html">les 4</a>
-        nog een keer doen.
+    <section class="panel">
+      <h2 style="margin-top:0">Eerst even opwarmen</h2>
+      <p>Weet je het nog van <a href="0004-getallenlijn.html">les 4</a>? Klik waar het getal hoort.</p>
+      <div id="opwarmen"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Zelfde stukjes: kijk naar de teller</h2>
+      <p>
+        Bij <span class="mono">3/8</span> en <span class="mono">5/8</span>
+        zijn de stukjes <strong>even groot</strong> (allebei achtsten).
+        Je telt gewoon hoeveel stukjes gekleurd zijn.
+      </p>
+      <div id="strook1"></div>
+      <p style="margin-bottom:0">
+        5 stukjes is meer dan 3 stukjes → <span class="mono">5/8</span> is groter.
+        Regel: <strong>gelijke noemers (onder) → grootste teller wint</strong>.
       </p>
     </section>
+
+    <section class="panel warn">
+      <h2 style="margin-top:0">Zelfde aantal: kijk naar de grootte</h2>
+      <p>
+        Bij <span class="mono">2/3</span> en <span class="mono">2/5</span>
+        heb je <strong>allebei 2 stukjes</strong>. Maar derden zijn
+        <em>groter</em> dan vijfden — want je deelt de strook in minder stukken.
+      </p>
+      <div id="strook2"></div>
+      <p style="margin-bottom:0">
+        Twee grote stukjes winnen van twee kleine → <span class="mono">2/3</span> is groter.
+        Regel: <strong>gelijke tellers (boven) → kleinste noemer wint</strong>
+        (want die stukjes zijn groter).
+      </p>
+    </section>
+
+    <section class="panel tip">
+      <h2 style="margin-top:0">Eerst kijken wat gelijk is</h2>
+      <ol style="margin:0;padding-left:1.25rem">
+        <li>Zijn de <strong>noemers</strong> (onder) gelijk? Vergelijk de tellers.</li>
+        <li>Zijn de <strong>tellers</strong> (boven) gelijk? De kleinere noemer is groter.</li>
+        <li>Is niets gelijk? Kijk naar de stroken — of haal eerst de helen eruit bij gemengde getallen.</li>
+      </ol>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Nu jij</h2>
+      <p>
+        Kies A, B of even groot. Eerst met stroken. Bij de laatste opgaven
+        probeer je het eerst zonder — lukt het niet, klik dan op
+        <em>Laat stroken zien</em>.
+      </p>
+      <div id="oefening"></div>
+    </section>
+
+    <p class="source">
+      Lees of bekijk het later nog eens:
+      <a href="https://www.wijsbij.nl/rekenen/breuken-vergelijken-gelijke-noemers-gelijke-tellers" target="_blank" rel="noopener">
+        WijsBij — Breuken vergelijken
+      </a>
+      (gelijke noemers én gelijke tellers).
+      Spiekbriefje: <a href="../reference/begrippen.html">woordenlijst</a>.
+    </p>
+
+    <div class="ask">
+      <strong>Vraag het gerust.</strong>
+      Snap je iets niet? Stel je vraag in de chat — ik leg het je nog een keer anders uit.
+    </div>
+
+    <a class="next-lesson" href="0006-gelijke-breuken.html">
+      <span><small>Volgende les</small><strong>Les 6 — Gelijke breuken</strong></span>
+      <span class="arrow">→</span>
+    </a>
 
     <nav class="nav">
       <a href="0004-getallenlijn.html">← Les 4</a>
       <a href="../reference/begrippen.html">Begrippen</a>
     </nav>
   </main>
+
+  <script src="../assets/numberline.js"></script>
+  <script src="../assets/strips.js"></script>
+  <script src="../assets/compare.js"></script>
+  <script>
+    mountNumberLineExercise(document.getElementById("opwarmen"), {
+      items: [
+        { whole: 1, num: 2, den: 5, max: 3 },
+        { whole: 2, num: 1, den: 4, max: 3, improper: true },
+      ],
+      doneText: "Les 4 zit er nog goed in!",
+    });
+
+    drawStripPair(
+      document.getElementById("strook1"),
+      { num: 3, den: 8, label: "3/8" },
+      { num: 5, den: 8, label: "5/8" }
+    );
+
+    drawStripPair(
+      document.getElementById("strook2"),
+      { num: 2, den: 3, label: "2/3" },
+      { num: 2, den: 5, label: "2/5" }
+    );
+
+    mountCompareExercise(document.getElementById("oefening"), {
+      items: [
+        { a: { num: 2, den: 5 }, b: { num: 4, den: 5 }, picture: true },
+        { a: { num: 5, den: 6 }, b: { num: 3, den: 6 }, picture: true },
+        { a: { num: 1, den: 4 }, b: { num: 1, den: 3 }, picture: true },
+        { a: { num: 3, den: 8 }, b: { num: 3, den: 5 }, picture: true },
+        { a: { num: 2, den: 4 }, b: { num: 1, den: 2 }, picture: true },
+        { a: { num: 4, den: 7 }, b: { num: 2, den: 7 }, picture: "hint" },
+        { a: { num: 2, den: 5 }, b: { num: 2, den: 3 }, picture: "hint" },
+        { a: { num: 3, den: 4 }, b: { num: 3, den: 8 }, picture: "hint" },
+      ],
+      doneText: "Je kunt nu zien welke breuk groter is!",
+    });
+  </script>
 </body>
 </html>

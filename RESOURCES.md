@@ -14,6 +14,8 @@
   Leerdoel groep 6 (vaak voorjaar): helen uit onechte breuk, omzetten, getallenlijn. Use for: check wat “klaar voor de klas” ongeveer inhoudt.
 - [NCTM — Focusing on Fractions and Decimals (mixed ↔ improper)](https://www.nctm.org/Handlers/AttachmentHandler.ashx?attachmentID=Jc4LZ4z7h0c%3D)
   Conceptueel model: helen en resten zichtbaar maken vóór de rekenregel. Use for: lesontwerp met plaatjes i.p.v. alleen trucjes.
+- [WijsBij — Breuken vergelijken (gelijke noemers of tellers)](https://www.wijsbij.nl/rekenen/breuken-vergelijken-gelijke-noemers-gelijke-tellers)
+  Twee regels + denkfout “grotere noemer = grotere breuk”. Use for: les 5 en feedback bij gelijke tellers.
 
 ## Wisdom (Communities)
 
