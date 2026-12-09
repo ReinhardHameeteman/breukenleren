@@ -103,12 +103,10 @@
   <script src="../assets/numberline.js"></script>
   <script src="../assets/strips.js"></script>
   <script src="../assets/compare.js"></script>
+  <script src="../assets/random.js"></script>
   <script>
     mountNumberLineExercise(document.getElementById("opwarmen"), {
-      items: [
-        { whole: 1, num: 2, den: 5, max: 3 },
-        { whole: 2, num: 1, den: 4, max: 3, improper: true },
-      ],
+      items: BreukRandom.numberLineItems(2, { dens: [3, 4, 5], withImproper: true }),
       doneText: "Les 4 zit er nog goed in!",
     });
 
@@ -125,16 +123,10 @@
     );
 
     mountCompareExercise(document.getElementById("oefening"), {
-      items: [
-        { a: { num: 2, den: 5 }, b: { num: 4, den: 5 }, picture: true },
-        { a: { num: 5, den: 6 }, b: { num: 3, den: 6 }, picture: true },
-        { a: { num: 1, den: 4 }, b: { num: 1, den: 3 }, picture: true },
-        { a: { num: 3, den: 8 }, b: { num: 3, den: 5 }, picture: true },
-        { a: { num: 2, den: 4 }, b: { num: 1, den: 2 }, picture: true },
-        { a: { num: 4, den: 7 }, b: { num: 2, den: 7 }, picture: "hint" },
-        { a: { num: 2, den: 5 }, b: { num: 2, den: 3 }, picture: "hint" },
-        { a: { num: 3, den: 4 }, b: { num: 3, den: 8 }, picture: "hint" },
-      ],
+      items: BreukRandom.compareItems(8, {
+        dens: [2, 3, 4, 5, 6, 8],
+        pictures: [true, true, true, true, true, "hint", "hint", "hint"],
+      }),
       doneText: "Je kunt nu zien welke breuk groter is!",
     });
   </script>

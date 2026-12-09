@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Les 7 — Vereenvoudigen</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="meta">
+      <span class="pill">Les 7</span>
+      <span class="pill">± 12 minuten</span>
+      <span class="pill">Groep 6</span>
+    </div>
+
+    <p class="brand">Breuken</p>
+    <h1>Vereenvoudigen</h1>
+    <p class="lead">
+      In <a href="0006-gelijke-breuken.html">les 6</a> maakte je breuken “langer”
+      (× hetzelfde getal). Vandaag ga je andersom: zo kort mogelijk schrijven.
+    </p>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Eerst even opwarmen</h2>
+      <p>Weet je het nog? Maak een gelijke breuk (vermenigvuldig).</p>
+      <div id="opwarmen"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Kortere schrijfwijze, zelfde deel</h2>
+      <p>
+        Plak stukjes twee aan twee aan elkaar. Dan heb je <strong>minder</strong>
+        stukjes, maar het gekleurde deel blijft even lang.
+      </p>
+      <div id="strook-reeks"></div>
+      <p style="margin-bottom:0">
+        Dus <span class="mono">6/8 = 3/4</span>.
+        Dat heet <strong>vereenvoudigen</strong>: zo klein mogelijke getallen,
+        dezelfde waarde.
+      </p>
+    </section>
+
+    <section class="panel tip">
+      <h2 style="margin-top:0">Het trucje</h2>
+      <ol style="margin:0;padding-left:1.25rem">
+        <li>Zoek een getal waar de <strong>teller</strong> (boven) <em>én</em> de <strong>noemer</strong> (onder) door deelbaar zijn.</li>
+        <li>Deel boven én onder door dat getal.</li>
+        <li>Klaar als je niet verder kunt (geen gemeenschappelijk getal meer, behalve 1).</li>
+      </ol>
+      <div class="eq" style="font-size:1.15rem;margin-top:0.85rem">
+        <span class="mono">6/8</span>
+        <span>÷ 2 / ÷ 2</span>
+        <span class="mono">3/4</span>
+      </div>
+      <p style="margin-bottom:0">
+        6 en 8 zitten allebei in de tafel van 2.
+      </p>
+    </section>
+
+    <section class="panel warn">
+      <h2 style="margin-top:0">Let op</h2>
+      <ul style="margin:0;padding-left:1.25rem">
+        <li>Niet aftrekken: <span class="mono">6/8</span> wordt geen <span class="mono">5/7</span>.</li>
+        <li>Boven en onder door <strong>hetzelfde</strong> getal delen — niet de ene door 2 en de andere door 4.</li>
+      </ul>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Nu jij: vereenvoudig</h2>
+      <p>
+        Vul de korte breuk in. Eerst met stroken. Daarna zonder — je krijgt
+        een tip over de tafel. Lukt het niet, klik op <em>Laat stroken zien</em>.
+      </p>
+      <div id="oefening"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Is deze al zo kort mogelijk?</h2>
+      <div id="check">
+        <div class="progress" data-progress></div>
+        <p data-prompt class="ex-prompt"></p>
+        <div class="quiz" data-choices></div>
+        <p class="feedback" data-feedback></p>
+        <p class="ex-actions"><button type="button" class="btn" data-next hidden>Volgende</button></p>
+      </div>
+    </section>
+
+    <p class="source">
+      Lees of bekijk het later nog eens:
+      <a href="https://www.wijsbij.nl/rekenen/gelijkwaardige-breuken" target="_blank" rel="noopener">
+        WijsBij — Gelijkwaardige breuken
+      </a>
+      (kopje “Terug naar grotere stukken”).
+      Spiekbriefje: <a href="../reference/begrippen.html">woordenlijst</a>.
+    </p>
+
+    <div class="ask">
+      <strong>Vraag het gerust.</strong>
+      Snap je iets niet? Stel je vraag in de chat — ik leg het je nog een keer anders uit.
+    </div>
+
+    <a class="next-lesson" href="0008-herhalen.html">
+      <span><small>Volgende les</small><strong>Les 8 — Herhalen: alles door elkaar</strong></span>
+      <span class="arrow">→</span>
+    </a>
+
+    <nav class="nav">
+      <a href="0006-gelijke-breuken.html">← Les 6</a>
+      <a href="../reference/begrippen.html">Begrippen</a>
+    </nav>
+  </main>
+
+  <script src="../assets/strips.js"></script>
+  <script src="../assets/equivalent.js"></script>
+  <script src="../assets/simplify.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="../assets/random.js"></script>
+  <script>
+    mountEquivalentExercise(document.getElementById("opwarmen"), {
+      items: BreukRandom.equivalentItems(2, {
+        factors: [2, 2],
+        pictures: ["hint", "hint"],
+      }),
+      doneText: "Les 6 zit er nog goed in!",
+    });
+
+    const reeks = document.getElementById("strook-reeks");
+    drawStrip(reeks, 6, 8, { label: "6/8", fill: "#0d8f7b" });
+    drawStrip(reeks, 3, 4, { label: "3/4", fill: "#0d8f7b" });
+    reeks.classList.add("strip-pair");
+
+    mountSimplifyExercise(document.getElementById("oefening"), {
+      items: BreukRandom.simplifyItems(7, {
+        factors: [2, 2, 2, 2, 2, 2, 3],
+        pictures: [true, true, true, true, "hint", "hint", "hint"],
+      }),
+      doneText: "Je kunt nu vereenvoudigen!",
+    });
+
+    (function () {
+      const done = BreukRandom.simplifyItems(1, { factors: [2], pictures: [false] })[0];
+      const already = { num: done.simpleNum, den: done.simpleDen };
+      // kies een breuk die nog verder kan
+      const notYet = BreukRandom.simplifyItems(1, { factors: [2], pictures: [false] })[0];
+      const also = BreukRandom.simplifyItems(1, { factors: [3], pictures: [false] })[0];
+
+      mountQuiz(document.getElementById("check"), {
+        doneText: "Top — je ziet wanneer het al kort genoeg is!",
+        questions: [
+          {
+            prompt: `Is <span class="mono">${already.num}/${already.den}</span> al zo kort mogelijk?`,
+            options: BreukRandom.shuffle([
+              { text: "Ja, klaar zo   ", correct: true },
+              { text: "Nee, nog korter" },
+            ]),
+            good: "Ja — teller en noemer hebben geen gemeenschappelijk getal meer.",
+            bad: "Die is al zo eenvoudig mogelijk.",
+          },
+          {
+            prompt: `Is <span class="mono">${notYet.num}/${notYet.den}</span> al zo kort mogelijk?`,
+            options: BreukRandom.shuffle([
+              { text: "Ja, klaar zo   " },
+              { text: "Nee, nog korter", correct: true },
+            ]),
+            good: `Nee — deel nog door ${notYet.factor}: ${notYet.simpleNum}/${notYet.simpleDen}.`,
+            bad: `${notYet.num} en ${notYet.den} zitten allebei in de tafel van ${notYet.factor}.`,
+          },
+          {
+            prompt: `Is <span class="mono">${also.num}/${also.den}</span> al zo kort mogelijk?`,
+            options: BreukRandom.shuffle([
+              { text: "Nee, nog korter", correct: true },
+              { text: "Ja, klaar zo   " },
+            ]),
+            good: `Nee — vereenvoudig naar ${also.simpleNum}/${also.simpleDen}.`,
+            bad: `Deel boven én onder door ${also.factor}.`,
+          },
+        ],
+      });
+    })();
+  </script>
+</body>
+</html>

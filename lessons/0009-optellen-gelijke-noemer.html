@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Les 9 — Optellen met dezelfde noemer</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="meta">
+      <span class="pill">Les 9</span>
+      <span class="pill">± 12 minuten</span>
+      <span class="pill">Groep 6</span>
+    </div>
+
+    <p class="brand">Breuken</p>
+    <h1>Optellen met dezelfde noemer</h1>
+    <p class="lead">
+      Vandaag tel je breuken op (en trek je af) als de noemers gelijk zijn.
+      Eén truc: <strong>alleen de tellers</strong> veranderen.
+    </p>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Eerst even opwarmen</h2>
+      <p>Weet je het nog van <a href="0002-helen-eruit-halen.html">les 2</a>? Haal de helen eruit.</p>
+      <div id="opwarmen"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Zelfde stukjes: tel de tellers</h2>
+      <p>
+        Bij <span class="mono">2/8 + 3/8</span> zijn de stukjes even groot.
+        Je telt alleen hoeveel stukjes: 2 + 3 = 5. De noemer blijft 8.
+      </p>
+      <div id="strook1"></div>
+      <div class="eq">
+        <span class="mono">2/8 + 3/8 = 5/8</span>
+      </div>
+      <p style="margin-bottom:0">
+        Aftrekken werkt hetzelfde: <span class="mono">5/8 − 2/8 = 3/8</span>.
+      </p>
+    </section>
+
+    <section class="panel warn">
+      <h2 style="margin-top:0">Grote valkuil</h2>
+      <p style="margin:0">
+        Tel de noemers <strong>niet</strong> op!
+        <span class="mono">2/8 + 3/8</span> is <strong>niet</strong>
+        <span class="mono">5/16</span>. Alleen de tellers (boven) verander je.
+      </p>
+    </section>
+
+    <section class="panel tip">
+      <h2 style="margin-top:0">Als het antwoord groter is dan 1</h2>
+      <p>
+        Soms krijg je meer dan een hele, bijvoorbeeld
+        <span class="mono">5/6 + 4/6 = 9/6</span>.
+        Schrijf dat als gemengd getal: <span class="mono">1 3/6</span>
+        (helen eruit, net als in les 2). De noemer blijft 6.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Nu jij</h2>
+      <p>
+        Eerst met plaatje, daarna met tip.
+        Bij de laatste sommen is het antwoord een gemengd getal
+        (heel getal + breuk).
+      </p>
+      <div id="oefening"></div>
+    </section>
+
+    <p class="source">
+      Lees of bekijk het later nog eens:
+      <a href="https://schooloefening.nl/rekenen/breuken/groep-6/" target="_blank" rel="noopener">
+        Schooloefening — Breuken groep 6
+      </a>
+      (optellen met gelijke noemers).
+      Spiekbriefje: <a href="../reference/begrippen.html">woordenlijst</a>.
+    </p>
+
+    <div class="ask">
+      <strong>Vraag het gerust.</strong>
+      Snap je iets niet? Stel je vraag in de chat — ik leg het je nog een keer anders uit.
+    </div>
+
+    <a class="next-lesson" href="0010-gelijknamig-maken.html">
+      <span><small>Volgende les</small><strong>Les 10 — Gelijknamig maken</strong></span>
+      <span class="arrow">→</span>
+    </a>
+
+    <nav class="nav">
+      <a href="0008-herhalen.html">← Les 8</a>
+      <a href="../reference/begrippen.html">Begrippen</a>
+    </nav>
+  </main>
+
+  <script src="../assets/pizza.js"></script>
+  <script src="../assets/strips.js"></script>
+  <script src="../assets/mixed-input.js"></script>
+  <script src="../assets/add-like.js"></script>
+  <script src="../assets/random.js"></script>
+  <script>
+    mountMixedExercise(document.getElementById("opwarmen"), {
+      items: BreukRandom.improperItems(2, {
+        dens: [3, 4, 5, 6],
+        maxWhole: 2,
+        pictures: ["hint", "hint"],
+      }),
+      doneText: "Helen eruit — handig voor zo!",
+    });
+
+    drawStripPair(
+      document.getElementById("strook1"),
+      { num: 2, den: 8, label: "2/8" },
+      { num: 3, den: 8, label: "3/8" }
+    );
+
+    mountAddLikeExercise(document.getElementById("oefening"), {
+      items: BreukRandom.addLikeItems(7, {
+        kinds: ["plain", "plain", "sub", "sub", "mixed", "mixed", "mixedAdd"],
+        pictures: [true, true, true, "hint", "hint", "hint", "hint"],
+      }),
+      doneText: "Tellers +/−, noemer blijft — top!",
+    });
+  </script>
+</body>
+</html>

@@ -148,6 +148,7 @@
   <script src="../assets/pizza.js"></script>
   <script src="../assets/mixed-input.js"></script>
   <script src="../assets/quiz.js"></script>
+  <script src="../assets/random.js"></script>
   <script>
     mountQuiz(document.getElementById("woorden"), {
       doneText: "Teller boven, noemer onder. Onthouden!",
@@ -193,15 +194,11 @@
     });
 
     mountMixedExercise(document.getElementById("oefening"), {
-      items: [
-        { num: 5, den: 4, picture: true },
-        { num: 7, den: 3, picture: true },
-        { num: 9, den: 2, picture: true },
-        { num: 11, den: 4, picture: true },
-        { num: 8, den: 3, picture: "hint" },
-        { num: 13, den: 4, picture: "hint" },
-        { num: 17, den: 5, picture: "hint" },
-      ],
+      items: BreukRandom.improperItems(7, {
+        dens: [2, 3, 4, 5],
+        maxWhole: 3,
+        pictures: [true, true, true, true, "hint", "hint", "hint"],
+      }),
       doneText: "Je kunt nu helen uit een breuk halen!",
     });
   </script>

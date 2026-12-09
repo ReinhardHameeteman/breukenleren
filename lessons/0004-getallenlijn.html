@@ -108,12 +108,13 @@
   <script src="../assets/mixed-input.js"></script>
   <script src="../assets/fraction-input.js"></script>
   <script src="../assets/numberline.js"></script>
+  <script src="../assets/random.js"></script>
   <script>
     mountFractionExercise(document.getElementById("opwarmen"), {
-      items: [
-        { whole: 1, num: 3, den: 5, picture: "hint" },
-        { whole: 3, num: 1, den: 4, picture: "hint" },
-      ],
+      items: BreukRandom.mixedToImproperItems(2, {
+        dens: [3, 4, 5],
+        pictures: ["hint", "hint"],
+      }),
       doneText: "Les 3 zit er nog goed in!",
     });
 
@@ -121,14 +122,10 @@
     drawNumberLine(document.getElementById("uitleg2"), { max: 3, den: 4, marker: 2 + 3 / 4 });
 
     mountNumberLineExercise(document.getElementById("plaatsen"), {
-      items: [
-        { whole: 0, num: 3, den: 4, max: 2 },
-        { whole: 2, num: 1, den: 4, max: 3 },
-        { whole: 1, num: 2, den: 3, max: 3 },
-        { whole: 1, num: 3, den: 4, max: 3, improper: true },
-        { whole: 2, num: 3, den: 5, max: 3 },
-        { whole: 2, num: 1, den: 5, max: 3, improper: true },
-      ],
+      items: BreukRandom.numberLineItems(6, {
+        dens: [3, 4, 5],
+        withImproper: true,
+      }),
       doneText: "Je kunt breuken op de getallenlijn zetten!",
     });
 
@@ -136,11 +133,13 @@
     const lineFigure = (max, den, value) => (el) => drawNumberLine(el, { max, den, marker: value });
 
     mountMixedExercise(document.getElementById("aflezen"), {
-      items: [
-        { num: 7, den: 4, figure: lineFigure(3, 4, 7 / 4), hint: lineHint, prompt: "Welk getal staat bij de pijl?" },
-        { num: 7, den: 3, figure: lineFigure(3, 3, 7 / 3), hint: lineHint, prompt: "Welk getal staat bij de pijl?" },
-        { num: 7, den: 5, figure: lineFigure(3, 5, 7 / 5), hint: lineHint, prompt: "Welk getal staat bij de pijl?" },
-      ],
+      items: BreukRandom.readLineItems(3).map((it) => ({
+        num: it.num,
+        den: it.den,
+        figure: lineFigure(it.max, it.den, it.value),
+        hint: lineHint,
+        prompt: "Welk getal staat bij de pijl?",
+      })),
       doneText: "Super — je kunt nu ook aflezen!",
     });
   </script>

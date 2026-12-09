@@ -3,35 +3,194 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Les 6 — Gelijke breuken (komt eraan)</title>
+  <title>Les 6 — Gelijke breuken</title>
   <link rel="stylesheet" href="../assets/lesson.css" />
 </head>
 <body>
   <main class="wrap">
     <div class="meta">
       <span class="pill">Les 6</span>
-      <span class="pill">Komt eraan</span>
+      <span class="pill">± 12 minuten</span>
+      <span class="pill">Groep 6</span>
     </div>
 
     <p class="brand">Breuken</p>
     <h1>Gelijke breuken</h1>
     <p class="lead">
       <span class="mono">1/2</span> en <span class="mono">2/4</span> zien er anders uit,
-      maar ze zijn even groot. In deze les leer je gelijke (gelijkwaardige) breuken herkennen.
+      maar ze zijn even groot. Vandaag leer je zulke
+      <strong>gelijke</strong> (gelijkwaardige) breuken maken.
     </p>
 
-    <section class="panel tip">
-      <p style="margin:0">
-        Deze les wordt nog gemaakt. Kom snel terug!
-        Ondertussen kun je <a href="0005-breuken-vergelijken.html">les 5</a>
-        nog een keer doen.
+    <section class="panel">
+      <h2 style="margin-top:0">Eerst even opwarmen</h2>
+      <p>Weet je het nog van <a href="0005-breuken-vergelijken.html">les 5</a>? Welke is groter?</p>
+      <div id="opwarmen"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Andere cijfers, hetzelfde deel</h2>
+      <p>
+        Kleur de helft van een strook. Snijd elk stuk doormidden:
+        er zijn nu <strong>meer stukjes</strong>, maar het gekleurde deel
+        blijft even lang.
+      </p>
+      <div id="strook-reeks"></div>
+      <p style="margin-bottom:0">
+        Dus <span class="mono">1/2 = 2/4 = 4/8</span>.
+        Dat noemen we <strong>gelijke</strong> of <strong>gelijkwaardige</strong> breuken.
       </p>
     </section>
+
+    <section class="panel tip">
+      <h2 style="margin-top:0">Het trucje</h2>
+      <p>
+        Vermenigvuldig de <strong>teller</strong> (boven) <em>en</em> de
+        <strong>noemer</strong> (onder) met het <strong>zelfde</strong> getal.
+      </p>
+      <div class="eq" style="font-size:1.15rem">
+        <span class="mono">2/3</span>
+        <span>× 4 / × 4</span>
+        <span class="mono">8/12</span>
+      </div>
+      <p style="margin-bottom:0">
+        Van 3 naar 12 is × 4. Doe boven hetzelfde: 2 × 4 = 8.
+      </p>
+    </section>
+
+    <section class="panel warn">
+      <h2 style="margin-top:0">Let op: niet optellen</h2>
+      <p style="margin:0">
+        <span class="mono">1/2</span> wordt <strong>niet</strong> <span class="mono">2/3</span>
+        als je overal +1 doet. Dat is een groter deel!
+        Alleen <strong>keer</strong> (of later: delen) met hetzelfde getal houdt de waarde gelijk.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Nu jij: vul het ontbrekende getal in</h2>
+      <p>
+        Eerst met stroken. Daarna zonder — je krijgt dan een tip
+        (“van … naar … is × …”). Lukt het nog niet, klik op
+        <em>Laat stroken zien</em>.
+      </p>
+      <div id="oefening"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Zijn deze gelijk?</h2>
+      <p>Kies het goede antwoord.</p>
+      <div id="check">
+        <div class="progress" data-progress></div>
+        <p data-prompt class="ex-prompt"></p>
+        <div class="quiz" data-choices></div>
+        <p class="feedback" data-feedback></p>
+        <p class="ex-actions"><button type="button" class="btn" data-next hidden>Volgende</button></p>
+      </div>
+    </section>
+
+    <p class="source">
+      Lees of bekijk het later nog eens:
+      <a href="https://www.wijsbij.nl/rekenen/gelijkwaardige-breuken" target="_blank" rel="noopener">
+        WijsBij — Gelijkwaardige breuken
+      </a>
+      (stroken + de rekenregel).
+      Spiekbriefje: <a href="../reference/begrippen.html">woordenlijst</a>.
+    </p>
+
+    <div class="ask">
+      <strong>Vraag het gerust.</strong>
+      Snap je iets niet? Stel je vraag in de chat — ik leg het je nog een keer anders uit.
+    </div>
+
+    <a class="next-lesson" href="0007-vereenvoudigen.html">
+      <span><small>Volgende les</small><strong>Les 7 — Vereenvoudigen</strong></span>
+      <span class="arrow">→</span>
+    </a>
+
 
     <nav class="nav">
       <a href="0005-breuken-vergelijken.html">← Les 5</a>
       <a href="../reference/begrippen.html">Begrippen</a>
     </nav>
   </main>
+
+  <script src="../assets/strips.js"></script>
+  <script src="../assets/compare.js"></script>
+  <script src="../assets/equivalent.js"></script>
+  <script src="../assets/quiz.js"></script>
+  <script src="../assets/random.js"></script>
+  <script>
+    mountCompareExercise(document.getElementById("opwarmen"), {
+      items: BreukRandom.compareItems(2, {
+        pictures: ["hint", "hint"],
+      }),
+      doneText: "Les 5 zit er nog goed in!",
+    });
+
+    const reeks = document.getElementById("strook-reeks");
+    drawStrip(reeks, 1, 2, { label: "1/2", fill: "#0d8f7b" });
+    drawStrip(reeks, 2, 4, { label: "2/4", fill: "#0d8f7b" });
+    drawStrip(reeks, 4, 8, { label: "4/8", fill: "#0d8f7b" });
+    reeks.classList.add("strip-pair");
+
+    mountEquivalentExercise(document.getElementById("oefening"), {
+      items: BreukRandom.equivalentItems(7, {
+        factors: [2, 2, 2, 2, 2, 2, 3],
+        pictures: [true, true, true, true, "hint", "hint", "hint"],
+      }),
+      doneText: "Je kunt gelijke breuken maken!",
+    });
+
+    (function () {
+      const eq = BreukRandom.equivalentItems(1, { factors: [2], pictures: [false] })[0];
+      const eqA = `${eq.num}/${eq.den}`;
+      const eqB = `${eq.num * eq.factor}/${eq.den * eq.factor}`;
+      const halfVs = BreukRandom.pick([
+        { a: "1/2", b: "2/3", correct: 2, good: "Klopt — 2/3 is meer dan de helft.", bad: "Optellen maakt geen gelijke breuk." },
+        { a: "1/2", b: "3/4", correct: 2, good: "Klopt — 3/4 is meer dan de helft.", bad: "3/4 is groter dan 1/2." },
+        { a: "1/3", b: "1/2", correct: 2, good: "Klopt — 1/2 is groter dan 1/3.", bad: "1/2 is groter dan 1/3." },
+      ]);
+      const optsEq = BreukRandom.shuffle([
+        { text: "Ja, even groot", correct: true },
+        { text: "Nee, A is meer" },
+        { text: "Nee, B is meer" },
+      ]);
+      const optsNo = [
+        { text: "Nee, A is meer" },
+        { text: "Ja, even groot" },
+        { text: "Nee, B is meer" },
+      ];
+      optsNo[halfVs.correct].correct = true;
+
+      mountQuiz(document.getElementById("check"), {
+        doneText: "Super — je herkent gelijke breuken!",
+        questions: [
+          {
+            prompt: `Zijn <span class="mono">${eqA}</span> en <span class="mono">${eqB}</span> gelijkwaardig?`,
+            options: optsEq,
+            good: `Ja! × ${eq.factor} boven en onder.`,
+            bad: `Beide kanten × ${eq.factor}: ${eqA} = ${eqB}.`,
+          },
+          {
+            prompt: `Zijn <span class="mono">${halfVs.a}</span> en <span class="mono">${halfVs.b}</span> gelijkwaardig?`,
+            options: optsNo,
+            good: halfVs.good,
+            bad: halfVs.bad,
+          },
+          {
+            prompt: `Zijn <span class="mono">${eqB}</span> en <span class="mono">${eqA}</span> gelijkwaardig?`,
+            options: BreukRandom.shuffle([
+              { text: "Nee, B is meer" },
+              { text: "Nee, A is meer" },
+              { text: "Ja, even groot", correct: true },
+            ]),
+            good: "Ja — dezelfde waarde, andere volgorde.",
+            bad: `Nog steeds gelijk: ${eqA} = ${eqB}.`,
+          },
+        ],
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -562,6 +562,15 @@ h2 {
   background: var(--wrong-soft);
 }
 
+.sum-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.85rem 0 0.25rem;
+}
+
 .mixed-input .eq-sign {
   font-size: 1.9rem;
   font-weight: 800;
@@ -573,6 +582,18 @@ h2 {
   flex-direction: column;
   align-items: center;
   gap: 0.3rem;
+}
+
+.frac-input .locked {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.4rem;
+  height: 3.4rem;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--muted);
 }
 
 .frac-input .bar {

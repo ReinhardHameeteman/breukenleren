@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Les 8 — Herhalen: alles door elkaar</title>
+  <link rel="stylesheet" href="../assets/lesson.css" />
+</head>
+<body>
+  <main class="wrap">
+    <div class="meta">
+      <span class="pill">Les 8</span>
+      <span class="pill">± 20 minuten</span>
+      <span class="pill">Herhalen</span>
+    </div>
+
+    <p class="brand">Breuken</p>
+    <h1>Herhalen: alles door elkaar</h1>
+    <p class="lead">
+      Geen nieuwe uitleg vandaag — alleen oefenen.
+      Alle trucjes van les 1 t/m 7 komen door elkaar terug.
+      Zo blijft het beter plakken.
+    </p>
+
+    <section class="panel tip">
+      <p style="margin:0">
+        Tip: weet je even niet hoe? Kijk in de
+        <a href="../reference/begrippen.html">woordenlijst</a>
+        of klik op <em>Laat plaatje / stroken zien</em>.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">1. Vereenvoudigen</h2>
+      <div id="blok1"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">2. Helen eruit</h2>
+      <div id="blok2"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">3. Welke is groter?</h2>
+      <div id="blok3"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">4. Gelijke breuken maken</h2>
+      <div id="blok4"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">5. Terug naar stukjes</h2>
+      <div id="blok5"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">6. Op de getallenlijn</h2>
+      <div id="blok6"></div>
+    </section>
+
+    <div class="ask">
+      <strong>Vraag het gerust.</strong>
+      Iets vergeten of onduidelijk? Stel je vraag in de chat.
+    </div>
+
+    <a class="next-lesson" href="0009-optellen-gelijke-noemer.html">
+      <span><small>Volgende les</small><strong>Les 9 — Optellen met dezelfde noemer</strong></span>
+      <span class="arrow">→</span>
+    </a>
+
+    <nav class="nav">
+      <a href="0007-vereenvoudigen.html">← Les 7</a>
+      <a href="../reference/begrippen.html">Begrippen</a>
+    </nav>
+  </main>
+
+  <script src="../assets/pizza.js"></script>
+  <script src="../assets/strips.js"></script>
+  <script src="../assets/mixed-input.js"></script>
+  <script src="../assets/fraction-input.js"></script>
+  <script src="../assets/compare.js"></script>
+  <script src="../assets/equivalent.js"></script>
+  <script src="../assets/simplify.js"></script>
+  <script src="../assets/numberline.js"></script>
+  <script src="../assets/random.js"></script>
+  <script>
+    // Interleaved herhaling: recente stof eerst, daarna oudere — door elkaar in blokken.
+    const hintPics = (n, withPic) =>
+      Array.from({ length: n }, (_, i) => (i < withPic ? true : "hint"));
+
+    mountSimplifyExercise(document.getElementById("blok1"), {
+      items: BreukRandom.simplifyItems(5, {
+        factors: [2, 2, 2, 2, 3],
+        pictures: hintPics(5, 2),
+      }),
+      doneText: "Blok 1 klaar!",
+    });
+
+    mountMixedExercise(document.getElementById("blok2"), {
+      items: BreukRandom.improperItems(5, {
+        dens: [3, 4, 5],
+        maxWhole: 3,
+        pictures: hintPics(5, 2),
+      }),
+      doneText: "Blok 2 klaar!",
+    });
+
+    mountCompareExercise(document.getElementById("blok3"), {
+      items: BreukRandom.compareItems(5, {
+        dens: [2, 3, 4, 5, 6, 8],
+        pictures: hintPics(5, 2),
+      }),
+      doneText: "Blok 3 klaar!",
+    });
+
+    mountEquivalentExercise(document.getElementById("blok4"), {
+      items: BreukRandom.equivalentItems(5, {
+        factors: [2, 2, 2, 2, 3],
+        pictures: hintPics(5, 2),
+      }),
+      doneText: "Blok 4 klaar!",
+    });
+
+    mountFractionExercise(document.getElementById("blok5"), {
+      items: BreukRandom.mixedToImproperItems(5, {
+        dens: [3, 4, 5],
+        maxWhole: 2,
+        pictures: hintPics(5, 2),
+      }),
+      doneText: "Blok 5 klaar!",
+    });
+
+    mountNumberLineExercise(document.getElementById("blok6"), {
+      items: BreukRandom.numberLineItems(5, {
+        dens: [3, 4, 5],
+        withImproper: true,
+      }),
+      doneText: "Helemaal klaar — goed geoefend!",
+    });
+  </script>
+</body>
+</html>

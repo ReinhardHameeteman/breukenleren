@@ -16,6 +16,12 @@
   Conceptueel model: helen en resten zichtbaar maken vóór de rekenregel. Use for: lesontwerp met plaatjes i.p.v. alleen trucjes.
 - [WijsBij — Breuken vergelijken (gelijke noemers of tellers)](https://www.wijsbij.nl/rekenen/breuken-vergelijken-gelijke-noemers-gelijke-tellers)
   Twee regels + denkfout “grotere noemer = grotere breuk”. Use for: les 5 en feedback bij gelijke tellers.
+- [WijsBij — Gelijkwaardige breuken](https://www.wijsbij.nl/rekenen/gelijkwaardige-breuken)
+  Stroken + regel (×/÷ zelfde getal) + fout “optellen bij teller en noemer”. Use for: les 6–7.
+- [Schooloefening — Breuken groep 6](https://schooloefening.nl/rekenen/breuken/groep-6/)
+  Optellen/aftrekken gelijke noemers + valkuil noemers optellen. Use for: les 8.
+- [Oefenhoek — Breuken optellen en aftrekken](https://oefenhoek.nl/rekenen/breuken/optellen-en-aftrekken/)
+  Stappen inclusief vereenvoudigen en gemengd getal. Use for: moeilijkere les 8-opgaven.
 
 ## Wisdom (Communities)
 

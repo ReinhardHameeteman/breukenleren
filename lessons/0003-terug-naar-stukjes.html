@@ -119,28 +119,25 @@
   <script src="../assets/pizza.js"></script>
   <script src="../assets/mixed-input.js"></script>
   <script src="../assets/fraction-input.js"></script>
+  <script src="../assets/random.js"></script>
   <script>
     drawPizzas(document.getElementById("voorbeeld"), 11, 4);
 
     mountMixedExercise(document.getElementById("opwarmen"), {
-      items: [
-        { num: 10, den: 3, picture: "hint" },
-        { num: 12, den: 5, picture: "hint" },
-        { num: 19, den: 5, picture: "hint" },
-      ],
+      items: BreukRandom.improperItems(3, {
+        dens: [3, 4, 5],
+        maxWhole: 3,
+        pictures: ["hint", "hint", "hint"],
+      }),
       doneText: "Les 2 zit er nog goed in!",
     });
 
     mountFractionExercise(document.getElementById("oefening"), {
-      items: [
-        { whole: 1, num: 1, den: 3, picture: true },
-        { whole: 2, num: 1, den: 3, picture: true },
-        { whole: 3, num: 1, den: 2, picture: true },
-        { whole: 2, num: 3, den: 4, picture: true },
-        { whole: 3, num: 2, den: 3, picture: "hint" },
-        { whole: 2, num: 2, den: 5, picture: "hint" },
-        { whole: 3, num: 4, den: 5, picture: "hint" },
-      ],
+      items: BreukRandom.mixedToImproperItems(7, {
+        dens: [2, 3, 4, 5],
+        maxWhole: 3,
+        pictures: [true, true, true, true, "hint", "hint", "hint"],
+      }),
       doneText: "Je kunt nu beide kanten op: helen eruit én terug naar stukjes!",
     });
   </script>
