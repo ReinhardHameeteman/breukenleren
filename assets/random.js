@@ -317,6 +317,32 @@
     return `${f.whole || 0}_${f.num}/${f.den}`;
   }
 
+  /**
+   * Gelijknamig maken: ene noemer past in de andere.
+   * change.den * factor = keep.den
+   */
+  function likeDenomItems(count, opts) {
+    const pictures = (opts && opts.pictures) || [];
+    const factors = (opts && opts.factors) || [2, 2, 2, 2, 3, 2, 3];
+    return unique(
+      count,
+      (i) => {
+        const factor = factors[i] !== undefined ? factors[i] : pick([2, 3]);
+        const smallDen = pick([2, 3, 4].filter((d) => d * factor <= 12));
+        const bigDen = smallDen * factor;
+        const changeNum = randInt(1, smallDen - 1);
+        const keepNum = randInt(1, bigDen - 1);
+        return {
+          change: { num: changeNum, den: smallDen },
+          keep: { num: keepNum, den: bigDen },
+          factor,
+          picture: pictures[i] !== undefined ? pictures[i] : i < Math.ceil(count / 2) ? true : "hint",
+        };
+      },
+      (it) => `${it.change.num}/${it.change.den}->${it.keep.den}|${it.keep.num}`
+    );
+  }
+
   window.BreukRandom = {
     pick,
     randInt,
@@ -333,6 +359,7 @@
     equivalentItems,
     simplifyItems,
     addLikeItems,
+    likeDenomItems,
     DENS,
   };
 })();

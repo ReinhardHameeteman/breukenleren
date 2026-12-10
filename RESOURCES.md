@@ -21,7 +21,9 @@
 - [Schooloefening — Breuken groep 6](https://schooloefening.nl/rekenen/breuken/groep-6/)
   Optellen/aftrekken gelijke noemers + valkuil noemers optellen. Use for: les 8.
 - [Oefenhoek — Breuken optellen en aftrekken](https://oefenhoek.nl/rekenen/breuken/optellen-en-aftrekken/)
-  Stappen inclusief vereenvoudigen en gemengd getal. Use for: moeilijkere les 8-opgaven.
+  Stappen inclusief vereenvoudigen en gemengd getal. Use for: les 9+.
+- [WijsBij — Breuken gelijknamig maken](https://www.wijsbij.nl/rekenen/breuken-gelijknamig-maken)
+  Ene noemer past in de andere; tafels; veelgemaakte fouten. Use for: les 10–11.
 
 ## Wisdom (Communities)
 

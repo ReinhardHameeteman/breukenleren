@@ -3,35 +3,143 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Les 10 — Gelijknamig maken (komt eraan)</title>
+  <title>Les 10 — Gelijknamig maken</title>
   <link rel="stylesheet" href="../assets/lesson.css" />
 </head>
 <body>
   <main class="wrap">
     <div class="meta">
       <span class="pill">Les 10</span>
-      <span class="pill">Komt eraan</span>
+      <span class="pill">± 12 minuten</span>
+      <span class="pill">Groep 6</span>
     </div>
 
     <p class="brand">Breuken</p>
     <h1>Gelijknamig maken</h1>
     <p class="lead">
-      <span class="mono">1/2 + 1/4</span> — eerst dezelfde noemer, dan pas optellen.
-      In deze les leer je breuken gelijknamig maken.
+      Bij <span class="mono">1/2</span> en <span class="mono">1/4</span> zijn de stukjes
+      niet even groot. Vandaag leer je ze <strong>gelijknamig</strong> maken:
+      dezelfde noemer, zodat je ze kunt vergelijken of optellen.
     </p>
 
-    <section class="panel tip">
-      <p style="margin:0">
-        Deze les wordt nog gemaakt. Kom snel terug!
-        Ondertussen kun je <a href="0009-optellen-gelijke-noemer.html">les 9</a>
-        of de <a href="0008-herhalen.html">herhalingsles</a> nog een keer doen.
+    <section class="panel">
+      <h2 style="margin-top:0">Eerst even opwarmen</h2>
+      <p>Weet je het nog van <a href="0006-gelijke-breuken.html">les 6</a>? Maak een gelijke breuk.</p>
+      <div id="opwarmen"></div>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Een nieuw woord</h2>
+      <p>
+        <strong>Gelijknamig</strong> = dezelfde <em>naam</em> onder de streep,
+        dus dezelfde noemer. <span class="mono">3/8</span> en
+        <span class="mono">5/8</span> zijn gelijknamig (allebei achtsten).
+      </p>
+      <p style="margin-bottom:0">
+        <span class="mono">1/2</span> en <span class="mono">1/4</span> nog niet —
+        die maak je eerst gelijkwaardig, net als in les 6.
       </p>
     </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">De makkelijke truc: past de ene in de andere?</h2>
+      <p>
+        Kijk naar de noemers. Past de kleine in de grote?
+        Bij 2 en 4: ja, 2 × 2 = 4. Dan wordt de noemer <strong>4</strong>.
+        Alleen <span class="mono">1/2</span> moet je omschrijven:
+      </p>
+      <div id="strook1"></div>
+      <div class="eq">
+        <span class="mono">1/2 = 2/4</span>
+      </div>
+      <p style="margin-bottom:0">
+        Nu heb je <span class="mono">2/4</span> en <span class="mono">1/4</span> —
+        gelijknamig! (De andere breuk blijft staan.)
+      </p>
+    </section>
+
+    <section class="panel tip">
+      <h2 style="margin-top:0">Stappen</h2>
+      <ol style="margin:0;padding-left:1.25rem">
+        <li>Welke noemer is groter? Past de kleinere daar <strong>keer</strong> in?</li>
+        <li>Schrijf de breuk met de kleine noemer om (teller én noemer × hetzelfde).</li>
+        <li>De andere breuk laat je staan.</li>
+      </ol>
+      <p style="margin:0.85rem 0 0">
+        Voorbeeld: <span class="mono">2/3</span> en <span class="mono">1/6</span> →
+        3 past in 6 (× 2) → <span class="mono">4/6</span> en <span class="mono">1/6</span>.
+      </p>
+    </section>
+
+    <section class="panel warn">
+      <h2 style="margin-top:0">Let op</h2>
+      <p style="margin:0">
+        Vergeet de teller niet! <span class="mono">1/2</span> wordt
+        <strong>niet</strong> <span class="mono">1/4</span> — dan heb je opeens
+        een kleiner deel. Het moet <span class="mono">2/4</span> zijn.
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2 style="margin-top:0">Nu jij</h2>
+      <p>
+        Schrijf de breuk met de kleine noemer om.
+        Eerst met stroken, daarna met tip.
+      </p>
+      <div id="oefening"></div>
+    </section>
+
+    <p class="source">
+      Lees of bekijk het later nog eens:
+      <a href="https://www.wijsbij.nl/rekenen/breuken-gelijknamig-maken" target="_blank" rel="noopener">
+        WijsBij — Breuken gelijknamig maken
+      </a>
+      (kopje “Zit de ene noemer al in de tafel van de andere?”).
+      Spiekbriefje: <a href="../reference/begrippen.html">woordenlijst</a>.
+    </p>
+
+    <div class="ask">
+      <strong>Vraag het gerust.</strong>
+      Snap je iets niet? Stel je vraag in de chat — ik leg het je nog een keer anders uit.
+    </div>
+
+    <a class="next-lesson" href="0011-optellen-na-gelijknamig.html">
+      <span><small>Volgende les</small><strong>Les 11 — Optellen na gelijknamig maken</strong></span>
+      <span class="arrow">→</span>
+    </a>
 
     <nav class="nav">
       <a href="0009-optellen-gelijke-noemer.html">← Les 9</a>
       <a href="../reference/begrippen.html">Begrippen</a>
     </nav>
   </main>
+
+  <script src="../assets/strips.js"></script>
+  <script src="../assets/equivalent.js"></script>
+  <script src="../assets/like-denom.js"></script>
+  <script src="../assets/random.js"></script>
+  <script>
+    mountEquivalentExercise(document.getElementById("opwarmen"), {
+      items: BreukRandom.equivalentItems(2, {
+        factors: [2, 2],
+        pictures: ["hint", "hint"],
+      }),
+      doneText: "Les 6 zit er nog goed in!",
+    });
+
+    drawStripPair(
+      document.getElementById("strook1"),
+      { num: 1, den: 2, label: "1/2" },
+      { num: 2, den: 4, label: "2/4" }
+    );
+
+    mountLikeDenomExercise(document.getElementById("oefening"), {
+      items: BreukRandom.likeDenomItems(7, {
+        factors: [2, 2, 2, 2, 2, 3, 3],
+        pictures: [true, true, true, "hint", "hint", "hint", "hint"],
+      }),
+      doneText: "Je kunt gelijknamig maken als de ene noemer in de andere past!",
+    });
+  </script>
 </body>
 </html>
